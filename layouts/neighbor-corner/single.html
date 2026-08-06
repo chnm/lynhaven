@@ -1,0 +1,9 @@
+{{ define "main" }}
+<div class="wrap">
+  <article class="nc-single" style="padding: var(--space-5) 0 var(--space-5)">
+    <a class="oh-back" href="{{ "/neighbor-corner/" | relLangURL }}">&larr; Back to Neighbor Corner</a>
+
+    {{ partial "neighbor-corner-item.html" (dict "page" .) }}
+  </article>
+</div>
+{{ end }}

@@ -1,0 +1,22 @@
+{{ $page := .page }}
+{{ $file := $page.Params.file }}
+{{ $imageExts := slice ".jpg" ".jpeg" ".png" ".gif" ".webp" ".heic" }}
+{{ $isImage := and $file (in $imageExts (path.Ext $file | lower)) }}
+
+<div class="nc-item">
+  {{ if $isImage }}
+  <img class="nc-item__media" src="/neighbor-corner/{{ $file }}" alt="">
+  {{ else if $file }}
+  <a class="nc-item__doc" href="/neighbor-corner/{{ $file }}" target="_blank" rel="noopener">
+    <span class="nc-item__doc-icon" aria-hidden="true"></span>
+    <span>{{ $file }}</span>
+  </a>
+  {{ else }}
+  <div class="nc-item__media media-placeholder"></div>
+  {{ end }}
+  <div class="nc-item__meta">
+    <h2 class="nc-item__title">{{ $page.Title }}</h2>
+    {{ with $page.Params.submitter }}<p class="nc-item__submitter">Shared by {{ . }}</p>{{ end }}
+    {{ with $page.Params.caption }}<p class="nc-item__caption">{{ . }}</p>{{ end }}
+  </div>
+</div>

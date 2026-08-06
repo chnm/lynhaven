@@ -1,0 +1,17 @@
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__logos">
+      <a href="https://rrchnm.org/" aria-label="Roy Rosenzweig Center for History and New Media">
+        <img src="/images/logos/rrchnm-logo.png" alt="Roy Rosenzweig Center for History and New Media">
+      </a>
+      <a href="https://www.gmu.edu/" aria-label="George Mason University">
+        <img src="/images/logos/gmu-logo.png" alt="George Mason University">
+      </a>
+    </div>
+    <div class="site-footer__meta">
+      <p>{{ with site.Params.footerAddress }}{{ . }}{{ else }}Lynhaven Neighborhood History{{ end }}</p>
+      <p>{{ with site.Params.footerCopyright }}{{ . }}{{ else }}&copy; {{ now.Format "2006" }} {{ site.Title }}{{ end }}</p>
+      <p><a href="https://rrchnm.org/accessibility/">Accessibility</a></p>
+    </div>
+  </div>
+</footer>

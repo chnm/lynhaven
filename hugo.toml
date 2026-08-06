@@ -1,0 +1,26 @@
+baseURL = 'https://example.org/'
+languageCode = 'en-us'
+title = 'Lynhaven'
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[[menus.main]]
+  name = "Oral Histories"
+  url = "/oral-histories/"
+  weight = 10
+
+[[menus.main]]
+  name = "Exhibits"
+  url = "/exhibits/"
+  weight = 20
+
+[[menus.main]]
+  name = "About"
+  url = "/about/"
+  weight = 30
+
+[[menus.main]]
+  name = "Neighbor Corner"
+  url = "/neighbor-corner/"
+  weight = 40

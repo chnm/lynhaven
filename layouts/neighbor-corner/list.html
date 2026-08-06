@@ -1,0 +1,53 @@
+{{ define "main" }}
+{{ $imageExts := slice ".jpg" ".jpeg" ".png" ".gif" ".webp" ".heic" }}
+<div class="wrap">
+  <header class="exhibit__masthead">
+    <h1 class="exhibit__title">{{ .Title }}</h1>
+    {{ with .Content }}<div class="exhibit__dek">{{ . }}</div>{{ end }}
+  </header>
+
+  {{ with .Params.contactEmail }}
+  <div class="nc-contact">
+    <p>Have a photo or document to share?</p>
+    <a class="btn" href="mailto:{{ . }}">{{ . }}</a>
+  </div>
+  {{ end }}
+
+  <br>
+  <div class="nc-grid">
+    {{ range .Pages.ByDate.Reverse }}
+    {{ $modalID := printf "nc-modal-%s" .File.ContentBaseName }}
+    {{ $file := .Params.file }}
+    {{ $isImage := and $file (in $imageExts (path.Ext $file | lower)) }}
+
+    <a href="{{ .Permalink }}" class="nc-card" data-nc-open="{{ $modalID }}">
+      {{ if $isImage }}
+      <img class="nc-card__thumb" src="/neighbor-corner/{{ $file }}" alt="">
+      {{ else if $file }}
+      <div class="nc-card__doc">
+        <span class="nc-card__doc-icon" aria-hidden="true"></span>
+      </div>
+      {{ else }}
+      <div class="nc-card__thumb media-placeholder"></div>
+      {{ end }}
+      <span class="nc-card__title">{{ .Title }}</span>
+    </a>
+
+    <dialog id="{{ $modalID }}" class="nc-dialog">
+      <form method="dialog">
+        <button type="submit" class="nc-dialog__close" aria-label="Close">&times;</button>
+      </form>
+      {{ partial "neighbor-corner-item.html" (dict "page" .) }}
+    </dialog>
+    {{ end }}
+  </div>
+</div>
+
+{{ $galleryJS := resources.Get "js/neighbor-corner-gallery.js" }}
+{{ if hugo.IsProduction }}
+  {{ $galleryJS = $galleryJS | minify | fingerprint }}
+  <script src="{{ $galleryJS.RelPermalink }}" integrity="{{ $galleryJS.Data.Integrity }}" defer></script>
+{{ else }}
+  <script src="{{ $galleryJS.RelPermalink }}" defer></script>
+{{ end }}
+{{ end }}
