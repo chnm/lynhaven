@@ -1,0 +1,223 @@
+/* ============================================================
+   Lynhaven design tokens, typography, and site chrome (header,
+   footer, nav, buttons, cards). Page-specific layout lives in
+   pages.css. Palette sampled from the accepted wireframe direction
+   (2a/3a); titles/body fonts are not web fonts — see the stacks
+   below for the fallback chain if no licensed font files are added.
+   ============================================================ */
+
+:root {
+  --navy: #1f3a5f;
+  --navy-tint: #f2f4f7;
+  --navy-tint-strong: #c7ced9;
+  --burnt-orange: #c1571f;
+  --red: #b33a3a;
+
+  --ink: #1a1a1a;
+  --ink-soft: #2b2b2b;
+  --label: #8a8272;
+  --muted: #6b6b6b;
+  --border: #e3e3e3;
+  --border-soft: #d8d8d8;
+  --fill: #f7f7f7;
+  --fill-soft: #fafafa;
+  --paper: #ffffff;
+
+  --font-display: "Big Caslon", "Big Caslon Medium", "Book Antiqua", Palatino, Georgia, serif;
+  --font-body: "Franklin Gothic Book", "Franklin Gothic", "Segoe UI", Arial, sans-serif;
+  --font-mono: ui-monospace, Menlo, monospace;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.75rem;
+  --space-4: 3rem;
+  --space-5: 5rem;
+
+  --radius: 4px;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background: var(--fill);
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--burnt-orange);
+  outline-offset: 2px;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  margin: 0;
+}
+
+.wrap {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0 var(--space-3);
+}
+
+/* --- Section headings with the red underline accent --- */
+.section-heading {
+  display: inline-block;
+  font: 600 0.7rem var(--font-body);
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+  border-bottom: 2px solid var(--red);
+  padding-bottom: 0.2rem;
+  margin: 0 0 var(--space-2);
+}
+
+/* --- Cards --- */
+.card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+}
+
+/* --- Buttons --- */
+.btn {
+  display: inline-block;
+  background: var(--burnt-orange);
+  color: #fff;
+  font: 600 0.85rem var(--font-body);
+  text-decoration: none;
+  padding: 0.65rem 1.15rem;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.btn:hover {
+  opacity: 0.92;
+}
+
+/* --- Placeholder media (used where no real photo is set yet) --- */
+.media-placeholder {
+  background: repeating-linear-gradient(45deg, var(--border) 0 8px, var(--fill) 8px 16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font: 0.7rem var(--font-mono);
+}
+
+/* --- Header --- */
+.site-header {
+  background: var(--navy);
+}
+
+.site-header__inner {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: var(--space-2) var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.site-header__mark {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+
+.site-header__markbox {
+  width: 22px;
+  height: 22px;
+  background: #fff;
+  border-radius: 3px;
+  flex: none;
+}
+
+.site-header__title {
+  font: 700 1.6rem var(--font-body);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.site-nav {
+  margin-left: auto;
+}
+
+.site-nav ul {
+  list-style: none;
+  display: flex;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+.site-nav a {
+  text-decoration: none;
+  font: 600 1.3rem var(--font-body);
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255);
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid transparent;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: #fff;
+  border-bottom-color: #fff;
+}
+
+/* --- Footer --- */
+.site-footer {
+  background: var(--navy);
+  margin-top: var(--space-5);
+}
+
+.site-footer__inner {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: var(--space-3);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.site-footer__logos {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.site-footer__logos img {
+  display: block;
+  height: 36px;
+  width: auto;
+}
+
+.site-footer__meta {
+  text-align: right;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1rem;
+}
+
+.site-footer__meta p {
+  margin: 0 0 0.2rem;
+}

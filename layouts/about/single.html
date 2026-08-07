@@ -1,0 +1,34 @@
+{{ define "main" }}
+<div class="wrap about" style="padding: var(--space-5) 0 var(--space-5); max-width: 40rem">
+  <header class="exhibit__masthead" style="max-width: none; padding: 0 0 var(--space-4); border-bottom: none">
+    <h1 class="exhibit__title">{{ .Title }}</h1>
+    {{ with .Content }}<div class="exhibit__dek">{{ . }}</div>{{ end }}
+  </header>
+
+  {{ with .Params.stakeholders }}
+  <h2 class="section-heading">Project Stakeholders</h2>
+  <p class="about__stakeholdes">{{ . }}</p>
+  {{ end }}
+
+  {{ with .Params.acknowledgements }}
+  <h2 class="section-heading">Acknowledgements</h2>
+  <ul class="about__acknowledgements">
+    {{ range . }}
+    <li class="about__acknowledgement">
+      <span>{{ .name }}</span>
+      <span>{{ .role }}</span>
+    </li>
+    {{ end }}
+  </ul>
+  {{ end }}
+
+  {{ with .Params.contact }}
+  <h2 class="section-heading">Contact</h2>
+  <ul class="about__contact">
+    {{ range . }}
+    <li class="about__contact-item">{{ .prompt }} <a href="mailto:{{ .email }}">{{ .email }}</a></li>
+    {{ end }}
+  </ul>
+  {{ end }}
+</div>
+{{ end }}

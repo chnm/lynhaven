@@ -1,0 +1,21 @@
+{{ define "main" }}
+<div class="wrap">
+  <header class="exhibit__masthead">
+    <h1 class="exhibit__title">{{ .Title }}</h1>
+    {{ with .Content }}<div class="exhibit__dek">{{ . }}</div>{{ end }}
+  </header>
+<br>
+  <div class="oh-grid">
+    {{ range .Pages.ByTitle }}
+    <a class="oh-card" href="{{ .RelPermalink }}">
+      {{ with .Params.photo }}
+      <img class="oh-card__photo" src="/images/oral-histories/{{ . }}" alt="">
+      {{ else }}
+      <div class="oh-card__photo media-placeholder"></div>
+      {{ end }}
+      <span class="oh-card__name">{{ .Title }}</span>
+    </a>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

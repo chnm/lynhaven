@@ -1,0 +1,26 @@
+{{ define "main" }}
+<div class="home">
+  <img class="home__hero" src="/images/exhibits/sanbornMap.jpg" alt="Sanborn map of the Lynnhaven neighborhood">
+
+
+  <div class="wrap home__intro">
+    <h1>{{ .Title }}</h1>
+    <div class="home__intro-body">{{ .Content }}</div>
+  </div>
+
+  <div class="wrap home__tiles">
+    <a class="tile" href="{{ "/oral-histories/" | relLangURL }}">
+      Oral Histories
+    </a>
+    <a class="tile" href="{{ "/exhibits/" | relLangURL }}">
+      Exhibits
+    </a>
+    <a class="tile" href="{{ "/about/" | relLangURL }}">
+      About
+    </a>
+    <a class="tile" href="{{ "/neighbor-corner/" | relLangURL }}">
+      Neighbor Corner
+    </a>
+  </div>
+</div>
+{{ end }}

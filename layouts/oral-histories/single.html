@@ -1,0 +1,32 @@
+{{ define "main" }}
+<div class="wrap">
+  <article class="oh-single" style="padding: var(--space-5) 0 var(--space-5)">
+    <a class="oh-back" href="{{ "/oral-histories/" | relLangURL }}">&larr; Back to Oral Histories</a>
+
+    <div class="oh-single__head">
+      {{ with .Params.photo }}
+      <img class="oh-single__photo" src="/images/oral-histories/{{ . }}" alt="">
+      {{ else }}
+      <div class="oh-single__photo media-placeholder"></div>
+      {{ end }}
+      <div>
+        <h1 class="oh-single__name">{{ .Title }}</h1>
+      </div>
+    </div>
+
+    {{ with .Params.quote }}
+    <blockquote class="oh-single__quote">&ldquo;{{ . }}&rdquo;</blockquote>
+    {{ end }}
+
+    <div class="oh-single__body">{{ .Content }}</div>
+
+    {{ if .Params.interviewURL }}
+    <p><a class="btn" href="{{ .Params.interviewURL }}">Read the full oral history &rarr; {{ .Params.interviewLabel }}</a></p>
+    {{ end }}
+
+    {{ if .Params.videoURL }}
+    <p><a class="btn" href="{{ .Params.videoURL }}">Watch the interview </a></p>
+    {{ end }}
+  </article>
+</div>
+{{ end }}

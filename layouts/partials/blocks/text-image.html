@@ -1,0 +1,14 @@
+{{ $s := .section }}
+{{ $side := "is-image-right" }}
+{{ if eq $s.image_position "left" }}{{ $side = "is-image-left" }}{{ end }}
+<div class="block block--text-image {{ $side }}">
+  <div class="block__body">
+    {{ with $s.heading }}<h3>{{ . }}</h3>{{ end }}
+    {{ with $s.body }}<p>{{ . | markdownify }}</p>{{ end }}
+  </div>
+  {{ with $s.image }}
+  <div class="block__media">
+    <img src="/images/exhibits/{{ . }}" alt="{{ $s.heading }}">
+  </div>
+  {{ end }}
+</div>
