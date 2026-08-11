@@ -12,8 +12,8 @@ ENV HUGO_BUILD_ARGS=$hugobuildargs
 
 WORKDIR /app
 
-COPY package.json package-lock.json ./
-RUN npm ci
+#COPY package.json package-lock.json ./
+#RUN npm ci
 
 COPY . .
 
