@@ -1,0 +1,30 @@
+name: "[lynhaven] Hugo Build, Release, Deploy"
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "**"
+    paths:
+      - '**'
+
+jobs:
+  hugo-build-release-deploy:
+    uses: chnm/.github/.github/workflows/hugo--build-release-deploy.yml@main
+    secrets: inherit
+    with:
+      runner_labels: '["self-hosted","IncusOS"]'
+      container-registry: "ghcr.io"
+      container-image-name: "lynhaven-website"
+      hugo-context-root: "."
+      hugo-content-path: "/srv"
+      hugo-devl-url: "https://lynhaven.dev.chnm.gmu.edu"
+      hugo-prod-url: "https://lynhaven.dev.chnm.gmu.edu"
+
+      build-artifact-name: "lynhaven-website"
+      release-tag-name-type: "iso"
+      tag-prefix: "lynhaven-"
+
+      website-devl-fqdn: "lynhaven.dev.chnm.gmu.edu"
+      website-prod-fqdn: "lynhaven.dev.chnm.gmu.edu"
+
