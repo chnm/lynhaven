@@ -16,10 +16,10 @@ jobs:
       runner_labels: '["self-hosted","IncusOS"]'
       hugo-context-root: "."
       hugo-devl-url: "https://lynhaven.dev.chnm.gmu.edu"
-      hugo-prod-url: "https://lynhaven.dev.chnm.gmu.edu"
+      #hugo-prod-url: "https://lynhaven.rrchnm.org"
 
       release-tag-name-type: "iso"
 
       website-devl-fqdn: "lynhaven.dev.chnm.gmu.edu"
-      website-prod-fqdn: "lynhaven.dev.chnm.gmu.edu"
+      #website-prod-fqdn: "lynhaven.rrchnm.org"
 
