@@ -1,0 +1,5 @@
+<div class="block block--quote">
+  <span class="block__tag">EXCERPT</span>
+  <blockquote>&ldquo;{{ .Get "quote" }}&rdquo;</blockquote>
+  {{ with .Get "attribution" }}<cite>&mdash; {{ . }}</cite>{{ end }}
+</div>

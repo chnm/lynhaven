@@ -1,0 +1,5 @@
+<div class="block block--gallery">
+  <span class="block__tag">PHOTO SET</span>
+  {{ with .Get "heading" }}<h3>{{ . }}</h3>{{ end }}
+  <div class="gallery__grid">{{ .Inner }}</div>
+</div>

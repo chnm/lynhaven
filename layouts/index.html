@@ -10,16 +10,36 @@
 
   <div class="wrap home__tiles">
     <a class="tile" href="{{ "/oral-histories/" | relLangURL }}">
-      Oral Histories
+      {{ with .Params.tiles.oralHistories.thumbnail }}
+      <img class="tile__thumb" src="/images/home/{{ . }}" alt="">
+      {{ else }}
+      <div class="tile__thumb media-placeholder"></div>
+      {{ end }}
+      <span class="tile__label">{{ .Params.tiles.oralHistories.label | default "Oral Histories" }}</span>
     </a>
     <a class="tile" href="{{ "/exhibits/" | relLangURL }}">
-      Exhibits
+      {{ with .Params.tiles.exhibits.thumbnail }}
+      <img class="tile__thumb" src="/images/home/{{ . }}" alt="">
+      {{ else }}
+      <div class="tile__thumb media-placeholder"></div>
+      {{ end }}
+      <span class="tile__label">{{ .Params.tiles.exhibits.label | default "Exhibits" }}</span>
     </a>
     <a class="tile" href="{{ "/about/" | relLangURL }}">
-      About
+      {{ with .Params.tiles.about.thumbnail }}
+      <img class="tile__thumb" src="/images/home/{{ . }}" alt="">
+      {{ else }}
+      <div class="tile__thumb media-placeholder"></div>
+      {{ end }}
+      <span class="tile__label">{{ .Params.tiles.about.label | default "About" }}</span>
     </a>
     <a class="tile" href="{{ "/neighbor-corner/" | relLangURL }}">
-      Neighbor Corner
+      {{ with .Params.tiles.neighborCorner.thumbnail }}
+      <img class="tile__thumb" src="/images/home/{{ . }}" alt="">
+      {{ else }}
+      <div class="tile__thumb media-placeholder"></div>
+      {{ end }}
+      <span class="tile__label">{{ .Params.tiles.neighborCorner.label | default "Neighbor Corner" }}</span>
     </a>
   </div>
 </div>

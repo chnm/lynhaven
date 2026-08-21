@@ -1,6 +1,0 @@
-{{ $s := .section }}
-<div class="block block--quote">
-  <span class="block__tag">EXCERPT</span>
-  <blockquote>&ldquo;{{ $s.quote }}&rdquo;</blockquote>
-  {{ with $s.attribution }}<cite>&mdash; {{ . }}</cite>{{ end }}
-</div>

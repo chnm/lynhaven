@@ -1,0 +1,79 @@
+{{ $id := .Get "id" }}
+{{ $image := .Get "image" }}
+{{ $alt := .Get "alt" }}
+{{ if not (isset .Params "alt") }}
+  {{ warnf "figure shortcode in %q is missing alt text for image %q — pass alt=\"\" if the image is purely decorative" .Page.File.Path $image }}
+{{ end }}
+{{ $caption := .Get "caption" }}
+{{ $position := .Get "position" | default "full" }}
+{{ $enlarge := eq (.Get "enlarge") "true" }}
+{{ $lightboxID := printf "lightbox-%s" $id }}
+
+{{ if eq $position "full" }}
+  {{ $tag := .Get "tag" }}
+  {{ if not $tag }}
+    {{ .Page.Store.Add "figureCount" 1 }}
+    {{ $tag = printf "FIG. %02d" (.Page.Store.Get "figureCount") }}
+  {{ end }}
+  <div class="block block--hero" id="{{ $id }}">
+    <span class="block__tag">{{ $tag }}</span>
+    <figure>
+      {{ if $enlarge }}
+        <button type="button" class="lightbox-trigger" data-lightbox-open="{{ $lightboxID }}" aria-label="View larger image">
+          <img src="/images/exhibits/{{ $image }}" alt="{{ $alt }}">
+        </button>
+        <dialog id="{{ $lightboxID }}" class="lightbox-dialog">
+          <div class="lightbox-dialog__toolbar">
+            <div class="lightbox-dialog__zoom-controls">
+              <button type="button" class="lightbox-dialog__zoom-out" aria-label="Zoom out">&minus;</button>
+              <button type="button" class="lightbox-dialog__zoom-in" aria-label="Zoom in">&plus;</button>
+            </div>
+            <form method="dialog">
+              <button type="submit" class="lightbox-dialog__close" aria-label="Close">&times;</button>
+            </form>
+          </div>
+          <div class="lightbox-dialog__viewport">
+            <img src="/images/exhibits/{{ $image }}" alt="{{ $alt }}" draggable="false">
+          </div>
+        </dialog>
+      {{ else }}
+        <img src="/images/exhibits/{{ $image }}" alt="{{ $alt }}">
+      {{ end }}
+      {{ with $caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+    </figure>
+  </div>
+{{ else }}
+  {{ $side := "is-image-right" }}
+  {{ if eq $position "left" }}{{ $side = "is-image-left" }}{{ end }}
+  <div class="block block--text-image {{ $side }}" id="{{ $id }}">
+    <div class="block__media">
+      <figure>
+        {{ if $enlarge }}
+          <button type="button" class="lightbox-trigger" data-lightbox-open="{{ $lightboxID }}" aria-label="View larger image">
+            <img src="/images/exhibits/{{ $image }}" alt="{{ $alt }}">
+          </button>
+          <dialog id="{{ $lightboxID }}" class="lightbox-dialog">
+            <div class="lightbox-dialog__toolbar">
+              <div class="lightbox-dialog__zoom-controls">
+                <button type="button" class="lightbox-dialog__zoom-out" aria-label="Zoom out">&minus;</button>
+                <button type="button" class="lightbox-dialog__zoom-in" aria-label="Zoom in">&plus;</button>
+              </div>
+              <form method="dialog">
+                <button type="submit" class="lightbox-dialog__close" aria-label="Close">&times;</button>
+              </form>
+            </div>
+            <div class="lightbox-dialog__viewport">
+              <img src="/images/exhibits/{{ $image }}" alt="{{ $alt }}" draggable="false">
+            </div>
+          </dialog>
+        {{ else }}
+          <img src="/images/exhibits/{{ $image }}" alt="{{ $alt }}">
+        {{ end }}
+        {{ with $caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+      </figure>
+    </div>
+    <div class="block__body">
+      {{ .Page.RenderString (dict "display" "block") .Inner }}
+    </div>
+  </div>
+{{ end }}

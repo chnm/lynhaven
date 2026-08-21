@@ -1,0 +1,6 @@
+{{ $src := .Get "src" }}
+{{ $alt := .Get "alt" }}
+{{ if not (isset .Params "alt") }}
+  {{ warnf "gallery-image shortcode in %q is missing alt text for image %q — pass alt=\"\" if the image is purely decorative" .Page.File.Path $src }}
+{{ end }}
+<img src="/images/exhibits/{{ $src }}" alt="{{ $alt }}">
