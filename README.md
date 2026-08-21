@@ -44,6 +44,12 @@ archetypes/       Scaffolding templates used by `hugo new` (see Makefile)
 
 Content is authored as flat Markdown files with YAML front matter under `content/` (no page bundles — images live in `static/`, referenced by filename).
 
+For a step-by-step guide aimed at editing through the GitHub web interface (no local setup required), see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+### Updating the Home Page
+
+Edit `content/_index.md` — `title` and the body text are the welcome heading/paragraph. The `tiles` front-matter block controls the four navigation tiles' labels and optional thumbnail images (filename only; images live in `static/images/home/`). Tile URLs and order are fixed in `layouts/index.html`.
+
 ### Adding an Exhibit
 
 ```bash

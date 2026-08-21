@@ -42,8 +42,6 @@
 }
 
 .tile {
-  position: relative;
-  overflow: hidden;
   border: 2px solid var(--burnt-orange);
   border-radius: var(--radius);
   padding: var(--space-4);
@@ -57,13 +55,16 @@
   min-height: 10rem;
 }
 
-.tile::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  opacity: 0.7;
-  background: repeating-linear-gradient(45deg, var(--border) 0 8px, var(--fill) 8px 16px);
+.tile__thumb {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  object-fit: cover;
+  width: 100%;
+  display: block;
+}
+
+.tile__label {
+  text-align: center;
 }
 
 .tile:hover {

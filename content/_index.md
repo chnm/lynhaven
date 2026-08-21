@@ -1,5 +1,18 @@
 ---
 title: "Welcome to Lynhaven"
+tiles:
+  oralHistories:
+    label: "Oral Histories"
+    thumbnail: ""
+  exhibits:
+    label: "Exhibits"
+    thumbnail: ""
+  about:
+    label: "About"
+    thumbnail: ""
+  neighborCorner:
+    label: "Neighbor Corner"
+    thumbnail: ""
 ---
 
 Lynhaven has been a neighborhood of tight-knit blocks, family-run storefronts, and
