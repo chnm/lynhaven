@@ -7,23 +7,7 @@
   </header>
 
   <div class="exhibit__blocks">
-    {{ range $i, $section := .Params.sections }}
-      {{ if eq $section.type "hero" }}
-        {{ partial "blocks/hero.html" (dict "section" $section "index" $i) }}
-      {{ else if eq $section.type "text" }}
-        {{ partial "blocks/text.html" (dict "section" $section "index" $i) }}
-      {{ else if eq $section.type "text_image" }}
-        {{ partial "blocks/text-image.html" (dict "section" $section "index" $i) }}
-      {{ else if eq $section.type "quote" }}
-        {{ partial "blocks/quote.html" (dict "section" $section "index" $i) }}
-      {{ else if eq $section.type "gallery" }}
-        {{ partial "blocks/gallery.html" (dict "section" $section "index" $i) }}
-      {{ else if eq $section.type "timeline" }}
-        {{ partial "blocks/timeline.html" (dict "section" $section "index" $i) }}
-      {{ else if eq $section.type "sources" }}
-        {{ partial "blocks/sources.html" (dict "section" $section "index" $i) }}
-      {{ end }}
-    {{ end }}
+    {{ .Content }}
   </div>
 </article>
 

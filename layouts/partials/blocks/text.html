@@ -1,5 +1,0 @@
-{{ $s := .section }}
-<div class="block block--text">
-  {{ with $s.heading }}<h3>{{ . }}</h3>{{ end }}
-  {{ with $s.body }}<div class="block__text">{{ . | markdownify }}</div>{{ end }}
-</div>

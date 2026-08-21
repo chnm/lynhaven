@@ -8,13 +8,9 @@
   <br>
   <div class="exhibit-grid" style="padding-bottom: var(--space-5)">
     {{ range .Pages.ByWeight }}
-    {{ $heroImg := "" }}
-    {{ range .Params.sections }}
-      {{ if and (eq .type "hero") (eq $heroImg "") }}{{ $heroImg = .image }}{{ end }}
-    {{ end }}
     <a class="exhibit-tile" href="{{ .RelPermalink }}">
-      {{ if $heroImg }}
-      <img class="exhibit-tile__thumb" src="/images/exhibits/{{ $heroImg }}" alt="">
+      {{ with .Params.thumbnail }}
+      <img class="exhibit-tile__thumb" src="/images/exhibits/{{ . }}" alt="">
       {{ else }}
       <div class="exhibit-tile__thumb media-placeholder"></div>
       {{ end }}
